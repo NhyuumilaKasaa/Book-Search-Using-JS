@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Stephen King Book Info</title>
+        <meta charset="UTF-8">
+    </head>
+
+    <body>
+        <h1>Book Info...</h1>
+        <p>Book ID:         <span id="id"></span></p>   
+        <p>Published Year:  <span id="Year"></span></p>
+        <p>Title:           <span id="Title"></span></p>
+        <p>URL Handle:      <span id="handle"></span></p>
+        <p>Publisher:       <span id="Publisher"></span></p>
+        <p>ISBN:            <span id="ISBN"></span></p>
+        <p>Number of Pages: <span id="Pages"></span></p>
+        <p>Notes:          <span id="Notes"></span></p>
+        <p>Villains:      <span id="villains"></span></p>
+
+    <script>
+
+        async function fetchBookData(){
+            const bookname=localStorage.getItem("searchBook");
+            if(!bookname){
+                alert("No book name found in local storage.");
+                return;
+            }
+
+            const response=await fetch(`https://stephen-king-api.onrender.com/api/books`);
+            const data=await response.json();
+
+            // Find book by title.
+
+            const book=data.data.find(b=>b.Title.toLowerCase()===bookname.toLowerCase());
+
+            if (!book) {
+            alert('Book not found!');
+            return;
+            }
+
+        // Fill the html elements.
+
+            document.getElementById("id").textContent=book.id;
+            document.getElementById("Year").textContent=book.Year; 
+            document.getElementById('Title').textContent = book.Title;
+            document.getElementById("handle").textContent=book.handle;
+            document.getElementById("Publisher").textContent=book.Publisher;
+            document.getElementById("ISBN").textContent=book.ISBN;
+            document.getElementById("Pages").textContent=book.Pages;
+            document.getElementById("Notes").textContent=book.Notes.join(",");
+            document.getElementById("villains").textContent=book.villains.map(v=>v.name).join(",");
+        }
+        
+        fetchBookData();
+
+    </script>
+    </body>
+</html>

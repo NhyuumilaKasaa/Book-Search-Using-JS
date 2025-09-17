@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Stephen King Books</title>
+        <meta charset="UTF-8">
+    </head>
+
+    <body>
+        <h1>Stephen King Book Search</h1>
+        <h3>Enter a book title to get started. Try "It" or "The Shining".</h3>
+
+        <form id="bookform">
+
+            <label for="Title">Book Name:</label><br>
+            <input type="text" id="Title" name="Title" placeholder="Enter Book Name:"><br>
+            <input type="submit" value="Search"><br>
+
+        </form>
+        
+        <script>
+
+            let apiurl="https://stephen-king-api.onrender.com/api/books"
+
+            document.getElementById("bookform").addEventListener("submit", async function(event){
+                event.preventDefault();
+
+                const bookname = document.getElementById("Title").value.trim();
+                if(!bookname){
+                    alert("Please enter a book name.");
+                    return;
+                }
+
+                // Store the book name in local storage and redirect to results page
+                localStorage.setItem("searchBook",bookname); // (key, value)
+                window.location.href="Bookresult.html";
+            });
+
+        </script>
+
+    </body>
+</html>
